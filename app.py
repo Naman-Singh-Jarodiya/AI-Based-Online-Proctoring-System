@@ -22,7 +22,7 @@ import numpy as np
 import json
 import base64
 from wtforms_components import TimeField
-from wtforms.fields.html5 import DateField
+from wtforms.fields import DateField
 from wtforms.validators import ValidationError, NumberRange
 from flask_session import Session
 from flask_cors import CORS, cross_origin
@@ -32,9 +32,9 @@ app = Flask(__name__)
 
 app.config['MYSQL_HOST'] = 'localhost'
 app.config['MYSQL_USER'] = 'root'
-app.config['MYSQL_PORT'] = 3308
-app.config['MYSQL_PASSWORD'] = 'your pwd'
-app.config['MYSQL_DB'] = 'quizapp'
+app.config['MYSQL_PORT'] = 3306
+app.config['MYSQL_PASSWORD'] = ''
+app.config['MYSQL_DB'] = 'online_examination'
 app.config['MYSQL_CURSORCLASS'] = 'DictCursor'
 
 app.config['MAIL_SERVER']='smtp.stackmail.com'

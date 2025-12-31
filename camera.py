@@ -6,7 +6,7 @@ import cv2
 import base64
 from PIL import Image
 from io import BytesIO   
-from gaze_tracking import GazeTracking
+# from gaze_tracking import GazeTracking
 from tensorflow.keras import Model
 from tensorflow.keras.layers import (
     Add,
@@ -23,7 +23,7 @@ from tensorflow.keras.regularizers import l2
 import wget
 from time import time
 
-gaze = GazeTracking()
+# gaze = GazeTracking()
 
 def load_darknet_weights(model, weights_file):
     wf = open(weights_file, 'rb')
@@ -50,7 +50,7 @@ def load_darknet_weights(model, weights_file):
 
             filters = layer.filters
             size = layer.kernel_size[0]
-            in_dim = layer.input_shape[-1]
+            in_dim = layer.input.shape[-1]
 
             if batch_norm is None:
                 conv_bias = np.fromfile(wf, dtype=np.float32, count=filters)
@@ -61,7 +61,7 @@ def load_darknet_weights(model, weights_file):
 
             conv_shape = (filters, in_dim, size, size)
             conv_weights = np.fromfile(
-                wf, dtype=np.float32, count=np.product(conv_shape))
+                wf, dtype=np.float32, count=np.prod(conv_shape))
             conv_weights = conv_weights.reshape(
                 conv_shape).transpose([2, 3, 1, 0])
 

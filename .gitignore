@@ -20,3 +20,10 @@ out/
 static/html/
 static/vendor/
 .vscode
+# Python junk files
+__pycache__/
+*.pyc
+
+# Database files (Ye upload nahi karni chahiye)
+*.db
+*.sqlite3
